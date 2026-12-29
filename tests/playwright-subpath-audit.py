@@ -109,6 +109,7 @@ def main():
                     "https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F",
                     "https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh",
                     "https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb",
+                    "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
                 }
                 assert {a["href"] for a in polar_anchors} == expected_polar, f"{label}: Polar anchors mismatch {polar_anchors}"
                 for a in polar_anchors:
@@ -128,7 +129,7 @@ def main():
                 assert len(console_errs) == 0, f"{label}: console errors {console_errs}"
                 assert len(page_errs) == 0, f"{label}: page errors {page_errs}"
                 assert len(failed_reqs) == 0, f"{label}: failed requests {failed_reqs}"
-                print(f"[PASS] {label}: 0px overflow, 4/4 interactive tabs, XSS=None, 3/3 live Polar links, 3/3 legal pages 200, 0 errors")
+                print(f"[PASS] {label}: 0px overflow, 4/4 interactive tabs, XSS=None, 4/4 live Polar links, 3/3 legal pages 200, 0 errors")
                 page.close()
             browser.close()
         httpd.shutdown()

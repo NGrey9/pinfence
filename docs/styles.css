@@ -724,6 +724,45 @@ code {
   flex: 1;
 }
 
+.bundle-banner {
+  margin-top: 16px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bundle-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.bundle-copy h3 {
+  margin: 6px 0 4px;
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.bundle-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.bundle-cta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
 .legal-card {
   background: var(--surface);
   border: 1px solid var(--border);

@@ -69,6 +69,8 @@ The MIT Open Core above stays free forever. Optional commercial Pro Packs (stric
 | **Agency Multi-Client Pack** (`PINFENCE-AGENCY-`, 10 activations: batch auditor, HTML/CSV attestation, SSRF alert router, n8n workflow) | `$19` once | [Buy Agency Pack — $19](https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh) | `pinfence-agency-v1.0.0.zip` (`56,941 B`) · `b93c81c68e64c05b6102e86d70a53c422df6fc945e1d7e08c693e4809cdedaef` |
 | **Startup SecOps & CI Pack** (`PINFENCE-SECOPS-`, 50 activations: SHA-pinned org SARIF gate, ReDoS-safe rule compiler, unified PinFence+BurnClamp rollup, SOC2/ISO27001/OWASP pack) | `$39` once | [Buy SecOps Pack — $39](https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb) | `pinfence-secops-v1.0.0.zip` (`63,926 B`) · `73bfbc7fab697f771347369b22e26b4d1ae9e6643a45f863581d80b4e4add7e1` |
 
+> **Best Value — VeriStack MCP Security + FinOps All-in-One Bundle (`$49 USD` one-time · Save `$48` / 49% off `$97` value):** Includes **PinFence Startup SecOps (`$39`)** + **BurnClamp Startup FinOps Team (`$39`)** + **DataExit EU Data Act Starter (`$19`)** with 6 instant Polar.sh benefits (3 license keys + 3 SHA-256 verified Pro `.zip` archives) · [Get All-in-One Bundle — $49 via Polar.sh](https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC)
+
 ## Testing & Verification
 
 ```bash
