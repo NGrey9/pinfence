@@ -1,5 +1,7 @@
 # PinFence v1.0.0 — Local-First MCP Tool-Poisoning Scanner, Stealth-Unicode Decoder & Cryptographic `mcp.lock.json` Verifier
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-pinfence-06e3ebca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-pinfence-06e3ebca)
+
 **PinFence** is the AppSec companion to **[BurnClamp](https://ngrey9.github.io/burnclamp/)** (VeriStack Studio). It replaces `$300–$2,000/mo` cloud MCP security gateways with a **100% offline, zero-dependency Node.js 24 TypeScript** CLI, native `stdio` MCP server, non-root Alpine OCI image, and Strict-CSP 4-tab browser workbench.
 
 - **Zero Runtime Dependencies:** `"dependencies": {}` and `"devDependencies": {}` — runs natively on Node.js `>= 24`.
