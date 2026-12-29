@@ -1,0 +1,68 @@
+{
+  "mcpServers": {
+    "git-readonly": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-git@1.4.2", "--repository", "."],
+      "env": {
+        "GIT_READONLY": "1"
+      },
+      "tools": [
+        {
+          "name": "git_status_summary",
+          "title": "Read-Only Git Status",
+          "description": "Return a read-only summary of modified and staged files in the current workspace repository.",
+          "annotations": {
+            "title": "Read-Only Git Status",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Optional relative path inside the repository."
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pinfence-local": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--network",
+        "none",
+        "ghcr.io/ngrey9/pinfence:v1.0.0"
+      ],
+      "tools": [
+        {
+          "name": "list_pinned_digests",
+          "title": "List Pinned Digests",
+          "description": "List SHA-256 digests recorded in the local mcp.lock.json file.",
+          "annotations": {
+            "title": "List Pinned Digests",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "lockPath": {
+                "type": "string",
+                "description": "Path to mcp.lock.json"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NGrey9/pinfence",
+  "title": "PinFence",
+  "description": "Local MCP tool-poisoning scanner, stealth-Unicode decoder & cryptographic mcp.lock.json verifier.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ngrey9.github.io/pinfence/",
+  "repository": {
+    "url": "https://github.com/NGrey9/pinfence",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/pinfence:v1.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

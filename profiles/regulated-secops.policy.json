@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "regulated-secops",
+  "projectTag": "regulated-app",
+  "clientTag": "secops-eu-us",
+  "failOnSeverity": "medium",
+  "allowedServers": [],
+  "blockedServers": [],
+  "allowedDomains": [],
+  "checks": {
+    "blockUnicodeTagBlock": true,
+    "blockBidiOverrides": true,
+    "blockZeroWidth": true,
+    "blockTagInjection": true,
+    "blockCredentialPaths": true,
+    "blockExfilParams": true,
+    "blockExternalUrls": true,
+    "blockCrossToolShadowing": true,
+    "blockUnpinnedCommands": true,
+    "flagDestructiveAnnotations": true
+  },
+  "requireLockfile": true
+}

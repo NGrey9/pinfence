@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "agency-client",
+  "projectTag": "client-engagement",
+  "clientTag": "acme-corp",
+  "failOnSeverity": "high",
+  "allowedServers": [],
+  "blockedServers": [],
+  "allowedDomains": [
+    "github.com",
+    "modelcontextprotocol.io"
+  ],
+  "checks": {
+    "blockUnicodeTagBlock": true,
+    "blockBidiOverrides": true,
+    "blockZeroWidth": true,
+    "blockTagInjection": true,
+    "blockCredentialPaths": true,
+    "blockExfilParams": true,
+    "blockExternalUrls": true,
+    "blockCrossToolShadowing": true,
+    "blockUnpinnedCommands": true,
+    "flagDestructiveAnnotations": true
+  },
+  "requireLockfile": true
+}

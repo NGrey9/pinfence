@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "ci-strict-gate",
+  "projectTag": "ci-pr-gate",
+  "clientTag": "org-secops",
+  "failOnSeverity": "low",
+  "allowedServers": [],
+  "blockedServers": [],
+  "allowedDomains": [],
+  "checks": {
+    "blockUnicodeTagBlock": true,
+    "blockBidiOverrides": true,
+    "blockZeroWidth": true,
+    "blockTagInjection": true,
+    "blockCredentialPaths": true,
+    "blockExfilParams": true,
+    "blockExternalUrls": true,
+    "blockCrossToolShadowing": true,
+    "blockUnpinnedCommands": true,
+    "flagDestructiveAnnotations": true
+  },
+  "requireLockfile": true
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@veristack/pinfence",
+  "version": "1.0.0",
+  "description": "PinFence — Local-first, zero-dependency MCP tool-poisoning scanner, stealth-Unicode decoder (Tag-Block, BiDi, ZWSP), and cryptographic mcp.lock.json rug-pull verifier.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Nguyen Thanh Nhan / VeriStack Studio (NGrey9)",
+    "email": "nguyennhanqng123@gmail.com",
+    "url": "https://ngrey9.github.io/veristack-studio/"
+  },
+  "homepage": "https://ngrey9.github.io/pinfence/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/pinfence.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-security",
+    "tool-poisoning",
+    "rug-pull",
+    "lockfile",
+    "unicode-tag-block",
+    "trojan-source",
+    "sarif",
+    "appsec",
+    "ai-security",
+    "claude-code",
+    "cursor",
+    "local-first",
+    "veristack"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "bin": {
+    "pinfence": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts",
+    "mcp": "node src/mcp-server.ts",
+    "test:unit": "node --no-warnings=ExperimentalWarning --test tests/pinfence-core.test.ts tests/cli-and-mcp.test.ts tests/docs-and-hygiene.test.mjs",
+    "test:browser": "python tests/playwright-subpath-audit.py",
+    "test": "node --no-warnings=ExperimentalWarning --test tests/pinfence-core.test.ts tests/cli-and-mcp.test.ts tests/docs-and-hygiene.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

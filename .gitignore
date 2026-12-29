@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+pro-packs/
+pro-pack/
+dist/
+*.zip
+*.sha256
+.pytest_cache/
+__pycache__/

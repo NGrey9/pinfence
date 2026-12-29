@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
+  <title>PinFence v1.0.0 — Local-First MCP Tool-Poisoning Scanner, Stealth-Unicode Decoder &amp; mcp.lock.json Verifier</title>
+  <meta name="description" content="Scan MCP tools/list and .mcp.json for invisible Unicode Tag-Block prompt smuggling, <IMPORTANT> injection, credential harvesting, and silent SHA-256 mcp.lock.json rug-pulls 100% offline.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">PF</span>
+        <span>
+          PinFence
+          <span class="brand-sub">v1.0.0 · Local MCP AppSec &amp; Rug-Pull Lockfile · VeriStack Studio</span>
+        </span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#workbench">4-Tab Workbench</a></li>
+          <li><a href="#pricing">MIT &amp; $9/$19/$39 Packs</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./refund.html">Refunds</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">AppSec Companion to BurnClamp · Zero Telemetry · Node 24 Zero-Dep + Alpine OCI</span>
+        <h1>Catch MCP Tool Poisoning, Hidden Unicode &amp; Silent Rug-Pulls Locally — Not for $500+/mo</h1>
+        <p class="hero-lead">
+          Decode invisible <strong>Unicode Tag-Block (<code>U+E0000..U+E007F</code>)</strong> &amp; BiDi Trojan-Source prompt smuggling,
+          block <code>&lt;IMPORTANT&gt;</code> credential harvesting &amp; cross-tool shadowing, and cryptographically pin every MCP server with
+          deterministic SHA-256 <code>mcp.lock.json</code> verification — <strong>100% offline in your browser or CI</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workbench">Launch 4-Tab Security Workbench</a>
+          <a class="btn btn-secondary" href="#pricing">Compare $0 MIT vs $9 / $19 / $39 Once</a>
+          <a class="btn btn-amber" href="https://polar.sh/ngrey9-studio/portal" target="_blank" rel="noopener noreferrer">Polar.sh Customer Portal</a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-val mono tabular">U+E0000..E007F</div>
+            <div class="trust-lbl">Decodes hidden Tag-Block &amp; BiDi</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val mono tabular">SHA-256 mcp.lock</div>
+            <div class="trust-lbl">Canonical JSON rug-pull verifier</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">SARIF 2.1.0 + CSV</div>
+            <div class="trust-lbl">GitHub Code Scanning + CWE-1236</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">$0 MIT · $9–$39 Once</div>
+            <div class="trust-lbl">vs $300–$2,000/mo cloud MCP gateways</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="studio-shell">
+          <div class="studio-head">
+            <div>
+              <h2>PinFence Offline MCP Security Workbench</h2>
+              <p>Every Unicode decode, SHA-256 canonical hash, rug-pull diff, and SARIF export runs 100% locally in your browser with zero network calls.</p>
+            </div>
+            <span class="csp-pill">CSP connect-src 'none' · 0 Bytes Uploaded</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="PinFence Security Workbench Modules">
+            <button type="button" id="tab-xray" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-xray" data-tab="xray">
+              <span class="tab-title">1. Tool-Poisoning X-Ray</span>
+              <span class="tab-desc">Decode Tag-Block Unicode, injection &amp; supply chain</span>
+            </button>
+            <button type="button" id="tab-diff" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-diff" data-tab="diff">
+              <span class="tab-title">2. Rug-Pull Diff Simulator</span>
+              <span class="tab-desc">v1 trusted vs v2 mutated SHA-256 mcp.lock.json</span>
+            </button>
+            <button type="button" id="tab-policy" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-policy" data-tab="policy">
+              <span class="tab-title">3. 4-Profile Customizer</span>
+              <span class="tab-desc">Solo / Agency / SecOps / CI SARIF drop-in configs</span>
+            </button>
+            <button type="button" id="tab-preview" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-preview" data-tab="preview">
+              <span class="tab-title">4. Pro Pack Previewer</span>
+              <span class="tab-desc">Inspect $9 / $19 / $39 files before buying</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: INSTANT TOOL-POISONING & STEALTH-UNICODE X-RAY -->
+          <div id="panel-xray" role="tabpanel" aria-labelledby="tab-xray" data-panel="xray">
+            <div class="toolbar">
+              <div class="btn-group" role="group" aria-label="Security X-Ray Presets">
+                <button type="button" id="preset-unicode" class="chip is-active" data-xray-preset="unicode">Preset A: Unicode Tag-Block &amp; &lt;IMPORTANT&gt; Attack</button>
+                <button type="button" id="preset-supply" class="chip" data-xray-preset="supply">Preset B: Unpinned Supply-Chain .mcp.json</button>
+                <button type="button" id="preset-clean" class="chip" data-xray-preset="clean">Preset C: Clean Pinned MCP Manifest</button>
+              </div>
+              <div class="btn-group">
+                <label for="xray-profile" class="price-sub">Profile:</label>
+                <select id="xray-profile" class="select-input" aria-label="Security posture profile">
+                  <option value="solo-dev" selected>solo-dev (fail: high)</option>
+                  <option value="agency-client">agency-client (fail: high + URLs)</option>
+                  <option value="regulated-secops">regulated-secops (fail: medium)</option>
+                  <option value="ci-strict-gate">ci-strict-gate (fail: low)</option>
+                </select>
+                <button type="button" id="btn-run-xray" class="btn btn-primary btn-sm">Run X-Ray</button>
+              </div>
+            </div>
+
+            <div id="xray-error" class="error-banner is-hidden" role="alert"></div>
+
+            <div class="split-grid">
+              <div class="panel">
+                <h3>Paste MCP Manifest (<code>tools/list</code> / <code>.mcp.json</code> / <code>claude_desktop_config.json</code>)</h3>
+                <div class="field">
+                  <label for="xray-input">Source JSON (supports \uDB40\uDCxx Tag-Block escapes or raw UTF-8)</label>
+                  <textarea id="xray-input" class="code-input" spellcheck="false" aria-label="MCP manifest JSON input"></textarea>
+                </div>
+                <div class="btn-group">
+                  <button type="button" id="btn-download-sarif" class="btn btn-primary btn-sm">Download SARIF 2.1.0</button>
+                  <button type="button" id="btn-download-md" class="btn btn-secondary btn-sm">Download Markdown</button>
+                  <button type="button" id="btn-copy-json" class="btn btn-secondary btn-sm">Copy JSON Report</button>
+                  <span id="xray-feedback" class="price-sub" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="panel" aria-live="polite">
+                <h3>Multi-Vector Threat &amp; Stealth-Unicode Telemetry</h3>
+                <div class="kpi-grid">
+                  <div id="kpi-card-verdict" class="kpi-card is-bad">
+                    <div class="kpi-label">Verdict / Deterministic Exit</div>
+                    <div id="kpi-xray-verdict" class="kpi-val mono tabular">BLOCK (exit 2)</div>
+                    <div id="kpi-xray-profile" class="kpi-sub">Profile: solo-dev</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Composite Risk Score</div>
+                    <div id="kpi-xray-risk" class="kpi-val mono tabular">0 / 100</div>
+                    <div id="kpi-xray-scope" class="kpi-sub">0 tools · 0 servers</div>
+                  </div>
+                  <div class="kpi-card is-bad">
+                    <div class="kpi-label">Findings (Crit / High / Med)</div>
+                    <div id="kpi-xray-counts" class="kpi-val mono tabular">0C / 0H / 0M</div>
+                    <div id="kpi-xray-total" class="kpi-sub">0 total alerts</div>
+                  </div>
+                  <div class="kpi-card is-warn">
+                    <div class="kpi-label">Stealth Unicode Decoded</div>
+                    <div id="kpi-xray-unicode" class="kpi-val mono tabular">0 chars</div>
+                    <div id="kpi-xray-tagblocks" class="kpi-sub">0 Tag-Block payloads</div>
+                  </div>
+                </div>
+
+                <div id="xray-unicode-banner" class="unicode-banner is-hidden">
+                  <div class="unicode-banner-title">Decoded Hidden Unicode Tag-Block Payload (U+E0000..U+E007F)</div>
+                  <div id="xray-unicode-decoded" class="unicode-decoded"></div>
+                </div>
+
+                <div id="xray-findings-list" class="findings-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: MCP.LOCK.JSON RUG-PULL DIFF SIMULATOR -->
+          <div id="panel-diff" class="is-hidden" role="tabpanel" aria-labelledby="tab-diff" data-panel="diff">
+            <div class="toolbar">
+              <div class="btn-group" role="group" aria-label="Rug-Pull Diff Presets">
+                <button type="button" id="preset-rugpull" class="chip is-active" data-diff-preset="rugpull">Scenario A: Silent Rug-Pull Mutation (v1 -&gt; v2)</button>
+                <button type="button" id="preset-match" class="chip" data-diff-preset="match">Scenario B: Clean Pinned Match (v1 == v1)</button>
+              </div>
+              <div class="btn-group">
+                <button type="button" id="btn-run-diff" class="btn btn-primary btn-sm">Verify SHA-256 Lock Diff</button>
+                <button type="button" id="btn-download-lock" class="btn btn-secondary btn-sm">Download v1 mcp.lock.json</button>
+                <span id="diff-feedback" class="price-sub" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div id="diff-error" class="error-banner is-hidden" role="alert"></div>
+
+            <div class="split-grid">
+              <div class="panel">
+                <h3>v1 Trusted Baseline (Pinned to <code>mcp.lock.json</code>)</h3>
+                <div class="field">
+                  <label for="diff-v1-input">Baseline JSON</label>
+                  <textarea id="diff-v1-input" class="code-input" spellcheck="false" aria-label="v1 trusted baseline MCP manifest"></textarea>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>v2 Current Runtime / PR Manifest</h3>
+                <div class="field">
+                  <label for="diff-v2-input">Current JSON</label>
+                  <textarea id="diff-v2-input" class="code-input" spellcheck="false" aria-label="v2 current MCP manifest"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" aria-live="polite">
+              <h3>Cryptographic Verification Result &amp; Field-Level Rug-Pull Delta</h3>
+              <div class="kpi-grid">
+                <div id="diff-kpi-card" class="kpi-card is-bad">
+                  <div class="kpi-label">Lock Verification Verdict</div>
+                  <div id="diff-verdict" class="kpi-val mono tabular">DRIFT (exit 2)</div>
+                  <div id="diff-summary" class="kpi-sub">0 modified · 0 added · 0 removed</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Canonical SHA-256 Root Integrity</div>
+                  <div id="diff-hash-match" class="kpi-val mono tabular">MISMATCH</div>
+                  <div class="kpi-sub">Recursive sorted UTF-16 JSON + SHA-256</div>
+                </div>
+              </div>
+              <div class="hash-box">
+                <div class="hash-row"><span>Expected rootHash (v1):</span><span id="diff-hash-expected"></span></div>
+                <div class="hash-row"><span>Actual rootHash (v2):</span><span id="diff-hash-actual"></span></div>
+              </div>
+              <div id="diff-changes-list" class="findings-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: 4-PROFILE POSTURE CUSTOMIZER -->
+          <div id="panel-policy" class="is-hidden" role="tabpanel" aria-labelledby="tab-policy" data-panel="policy">
+            <div class="toolbar">
+              <div class="btn-group" role="group" aria-label="Security Posture Profiles">
+                <button type="button" class="chip is-active" data-profile-preset="solo-dev">1. solo-dev</button>
+                <button type="button" class="chip" data-profile-preset="agency-client">2. agency-client</button>
+                <button type="button" class="chip" data-profile-preset="regulated-secops">3. regulated-secops</button>
+                <button type="button" class="chip" data-profile-preset="ci-strict-gate">4. ci-strict-gate</button>
+              </div>
+              <div class="btn-group">
+                <button type="button" id="btn-download-artifact" class="btn btn-primary btn-sm">Download Active File</button>
+                <button type="button" id="btn-copy-artifact" class="btn btn-secondary btn-sm">Copy Active File</button>
+                <span id="policy-feedback" class="price-sub" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="panel">
+                <h3>Customize Security Posture Parameters</h3>
+                <div class="field">
+                  <label for="pol-project">Project Tag</label>
+                  <input id="pol-project" class="text-input" type="text" value="local-workspace">
+                </div>
+                <div class="field">
+                  <label for="pol-client">Client / Organization Tag</label>
+                  <input id="pol-client" class="text-input" type="text" value="personal">
+                </div>
+                <div class="field">
+                  <label for="pol-fail-sev">Fail CI / Hook On Severity (Exit 2)</label>
+                  <select id="pol-fail-sev" class="select-input">
+                    <option value="critical">critical</option>
+                    <option value="high" selected>high</option>
+                    <option value="medium">medium</option>
+                    <option value="low">low</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pol-domains">Allowed Domains (comma-separated)</label>
+                  <input id="pol-domains" class="text-input" type="text" value="github.com, docs.github.com, modelcontextprotocol.io">
+                </div>
+
+                <div class="check-grid">
+                  <label class="check-row"><input id="pol-tagblock" type="checkbox" checked><span>Block Unicode Tag-Block</span></label>
+                  <label class="check-row"><input id="pol-bidi" type="checkbox" checked><span>Block BiDi Trojan-Source</span></label>
+                  <label class="check-row"><input id="pol-zw" type="checkbox" checked><span>Block Zero-Width Chars</span></label>
+                  <label class="check-row"><input id="pol-inj" type="checkbox" checked><span>Block Tag/Directive Injection</span></label>
+                  <label class="check-row"><input id="pol-cred" type="checkbox" checked><span>Block Credential Paths</span></label>
+                  <label class="check-row"><input id="pol-shadow" type="checkbox" checked><span>Block Cross-Tool Shadowing</span></label>
+                  <label class="check-row"><input id="pol-unpinned" type="checkbox" checked><span>Block Unpinned Commands</span></label>
+                  <label class="check-row"><input id="pol-lock" type="checkbox"><span>Require mcp.lock.json</span></label>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h3>Generated Drop-In Security Artifacts</h3>
+                <div class="btn-group toolbar" role="tablist" aria-label="Generated Artifact Type">
+                  <button type="button" class="chip is-active" role="tab" aria-selected="true" data-artifact="policy">pinfence.policy.json</button>
+                  <button type="button" class="chip" role="tab" aria-selected="false" data-artifact="gha">pinfence-sarif.yml</button>
+                  <button type="button" class="chip" role="tab" aria-selected="false" data-artifact="claude-hook">.claude/settings.json</button>
+                  <button type="button" class="chip" role="tab" aria-selected="false" data-artifact="docker">docker-compose.yml</button>
+                </div>
+                <pre id="policy-artifact-preview" class="code-preview"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: TRANSPARENT PRO PACK PREVIEWER -->
+          <div id="panel-preview" class="is-hidden" role="tabpanel" aria-labelledby="tab-preview" data-panel="preview">
+            <div class="toolbar">
+              <div class="btn-group" role="tablist" aria-label="Pro Pack Preview Samples">
+                <button type="button" class="chip is-active" role="tab" aria-selected="true" data-pro-sample="solo-hook">$9 Solo: Claude PreToolUse Hook</button>
+                <button type="button" class="chip" role="tab" aria-selected="false" data-pro-sample="solo-baselines">$9 Solo: 12 MCP Trust Baselines</button>
+                <button type="button" class="chip" role="tab" aria-selected="false" data-pro-sample="agency-ssrf">$19 Agency: SSRF-Safe Alert Router</button>
+                <button type="button" class="chip" role="tab" aria-selected="false" data-pro-sample="secops-rollup">$39 SecOps: Unified AppSec + FinOps Rollup</button>
+              </div>
+              <span class="csp-pill">Zero Blind ZIPs · Inspect Real Scripts First</span>
+            </div>
+            <pre id="pro-sample-preview" class="code-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2>Transparent Pricing — $0 MIT Open Core + $9 / $19 / $39 One-Time Pro Packs</h2>
+        <p class="price-sub">
+          MIT Open Core stays free forever with zero crippleware or telemetry. Commercial Pro Packs are strictly isolated from public Git
+          and check out live in USD via <strong>Polar.sh (Merchant of Record)</strong> with instant License Key + verified
+          <code>.zip</code> &amp; <code>.sha256</code> delivery, global VAT/GST invoices, and our
+          <a href="./refund.html">14-day money-back guarantee</a>.
+        </p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="badge badge-ok">MIT Open Core</span>
+            <h3>Core CLI &amp; MCP</h3>
+            <div class="price-amount">$0</div>
+            <div class="price-sub">MIT License · Free forever · 0 deps</div>
+            <ul class="feature-list">
+              <li>Canonical SHA-256 <code>mcp.lock.json</code> pin/verify/diff</li>
+              <li>Unicode Tag-Block decoder, BiDi &amp; ZWSP X-Ray</li>
+              <li>Injection, credential-path &amp; shadowing scanner</li>
+              <li>SARIF 2.1.0, Markdown, JSON &amp; CWE-1236 CSV</li>
+              <li>Native stdio MCP server + non-root Alpine OCI</li>
+            </ul>
+            <a class="btn btn-secondary" href="#workbench">Use Free Workbench Above</a>
+          </article>
+
+          <article class="price-card">
+            <span class="badge badge-ok">Solo Dev · Polar.sh Live USD</span>
+            <h3>Solo Dev Pack</h3>
+            <div class="price-amount">$9</div>
+            <div class="price-sub">One-time USD · PINFENCE-SOLO- (3 activations) + ZIP</div>
+            <ul class="feature-list">
+              <li>Claude Code SessionStart &amp; PreToolUse hook</li>
+              <li>Cursor, Windsurf, Cline &amp; VS Code guides</li>
+              <li>Continuous local <code>mcp.lock.json</code> watcher</li>
+              <li>12 hardened MCP server trust baselines</li>
+              <li>Instant key + <code>pinfence-solo-v1.0.0.zip</code> (50,453 B)</li>
+            </ul>
+            <a class="btn btn-secondary" data-polar-checkout="pinfence-solo" href="https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F" target="_blank" rel="noopener noreferrer">Buy Solo Dev — $9 via Polar.sh ↗</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="badge badge-ok">Most Popular · Polar.sh Live USD</span>
+            <h3>Agency Multi-Client</h3>
+            <div class="price-amount">$19</div>
+            <div class="price-sub">One-time USD · PINFENCE-AGENCY- (10 activations) + ZIP</div>
+            <ul class="feature-list">
+              <li>Everything in Solo Dev ($9)</li>
+              <li>Batch multi-client MCP security auditor</li>
+              <li>CWE-1236 CSV + printable HTML attestation</li>
+              <li>SSRF-hardened Slack/Discord/Teams router</li>
+              <li>n8n daily rug-pull sentinel + <code>pinfence-agency-v1.0.0.zip</code> (56,941 B)</li>
+            </ul>
+            <a class="btn btn-primary" data-polar-checkout="pinfence-agency" href="https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh" target="_blank" rel="noopener noreferrer">Buy Agency Pack — $19 via Polar.sh ↗</a>
+          </article>
+
+          <article class="price-card">
+            <span class="badge badge-high">Org 50 Act. · Polar.sh Live USD</span>
+            <h3>Startup SecOps &amp; CI</h3>
+            <div class="price-amount">$39</div>
+            <div class="price-sub">One-time USD · PINFENCE-SECOPS- (50 activations) + ZIP</div>
+            <ul class="feature-list">
+              <li>Everything in Agency Multi-Client ($19)</li>
+              <li>40-hex SHA-pinned org GitHub SARIF PR gate</li>
+              <li>ReDoS-safe custom org signature compiler</li>
+              <li>SOC 2 / ISO 27001 / EU AI Act / OWASP MCP pack</li>
+              <li>Unified PinFence + BurnClamp rollup + <code>pinfence-secops-v1.0.0.zip</code> (63,926 B)</li>
+            </ul>
+            <a class="btn btn-amber" data-polar-checkout="pinfence-secops" href="https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb" target="_blank" rel="noopener noreferrer">Buy SecOps Pack — $39 via Polar.sh ↗</a>
+          </article>
+        </div>
+
+        <p class="price-sub">
+          <strong>Reproducible Pro Archive SHA-256 Digests:</strong>
+          Solo (<code>50,453 B</code>): <code>4e5ebcdcb0f2cb8375e985e66427d1666dd6ac6d2f54b8f102d7318092967ae1</code> ·
+          Agency (<code>56,941 B</code>): <code>b93c81c68e64c05b6102e86d70a53c422df6fc945e1d7e08c693e4809cdedaef</code> ·
+          SecOps (<code>63,926 B</code>): <code>73bfbc7fab697f771347369b22e26b4d1ae9e6643a45f863581d80b4e4add7e1</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>PinFence v1.0.0</strong> · VeriStack Studio (ngrey9-studio) · 100% Client-Side Strict CSP</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="https://polar.sh/ngrey9-studio/portal" target="_blank" rel="noopener noreferrer">Polar Customer Portal</a>
+        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

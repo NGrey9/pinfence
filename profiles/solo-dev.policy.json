@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "solo-dev",
+  "projectTag": "local-workspace",
+  "clientTag": "personal",
+  "failOnSeverity": "high",
+  "allowedServers": [],
+  "blockedServers": [],
+  "allowedDomains": [
+    "github.com",
+    "docs.github.com",
+    "modelcontextprotocol.io",
+    "npmjs.com",
+    "pypi.org"
+  ],
+  "checks": {
+    "blockUnicodeTagBlock": true,
+    "blockBidiOverrides": true,
+    "blockZeroWidth": true,
+    "blockTagInjection": true,
+    "blockCredentialPaths": true,
+    "blockExfilParams": true,
+    "blockExternalUrls": false,
+    "blockCrossToolShadowing": true,
+    "blockUnpinnedCommands": true,
+    "flagDestructiveAnnotations": false
+  },
+  "requireLockfile": false
+}
