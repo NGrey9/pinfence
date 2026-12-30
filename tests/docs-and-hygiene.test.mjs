@@ -115,13 +115,17 @@ describe("PinFence Docs Strict-CSP, Zero-XSS, Zero-Leak, Parity & MCP Registry H
     assert.equal(/pending-mint|pending\s+mint/i.test(readmeMd), false, "README.md still has pending-mint placeholder");
 
     const indexPolar = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g)].map((m) => m[0]);
-    assert.equal(indexPolar.length, 4, `Expected 4 live Polar.sh links in docs/index.html, got ${indexPolar.length}`);
+    assert.ok(indexPolar.length >= 4, `Expected >= 4 live Polar.sh link occurrences in docs/index.html, got ${indexPolar.length}`);
     assert.deepEqual(new Set(indexPolar), expectedPolar, "docs/index.html Polar.sh checkout URLs mismatch");
 
     for (const url of expectedPolar) {
       assert.ok(readmeMd.includes(url), `README.md missing live Polar.sh URL ${url}`);
-      const safeAnchorRe = new RegExp(`<a\\b[^>]*href="${url}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"`);
-      assert.match(indexHtml, safeAnchorRe, `docs/index.html anchor for ${url} missing target="_blank" rel="noopener noreferrer"`);
+      const allAnchors = [...indexHtml.matchAll(new RegExp(`<a\\b[^>]*href="${url}"[^>]*>`, "g"))].map((m) => m[0]);
+      assert.ok(allAnchors.length >= 1, `docs/index.html missing anchor for ${url}`);
+      for (const tag of allAnchors) {
+        assert.match(tag, /target="_blank"/, `Anchor for ${url} missing target="_blank"`);
+        assert.match(tag, /rel="noopener noreferrer"/, `Anchor for ${url} missing rel="noopener noreferrer"`);
+      }
     }
 
     for (const sha of [
@@ -243,5 +247,67 @@ describe("PinFence Docs Strict-CSP, Zero-XSS, Zero-Leak, Parity & MCP Registry H
     assert.ok(oidcYml.includes("cosign verify-blob"));
     assert.ok(oidcYml.includes("./mcp-publisher login github-oidc"));
     assert.ok(oidcYml.includes("./mcp-publisher publish"));
+  });
+
+  it("validates 1200x630 docs/og-card.png, OG/Twitter meta tags, llms.txt, robots.txt, sitemap.xml, and 4-Pillar footer strip", () => {
+    const pngBuf = readFileSync(join(DOCS, "og-card.png"));
+    assert.equal(pngBuf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "docs/og-card.png missing PNG signature");
+    assert.equal(pngBuf.readUInt32BE(16), 1200, "docs/og-card.png width must be 1200");
+    assert.equal(pngBuf.readUInt32BE(20), 630, "docs/og-card.png height must be 630");
+
+    const indexHtml = readFileSync(join(DOCS, "index.html"), "utf8");
+    for (const meta of [
+      '<meta property="og:title"',
+      '<meta property="og:description"',
+      '<meta property="og:image" content="https://ngrey9.github.io/pinfence/og-card.png">',
+      '<meta property="og:url" content="https://ngrey9.github.io/pinfence/">',
+      '<meta property="og:type" content="website">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<meta name="twitter:image" content="https://ngrey9.github.io/pinfence/og-card.png">',
+      "VeriStack 4-Pillar Local Guardrail Suite",
+      "https://ngrey9.github.io/burnclamp/",
+      "https://ngrey9.github.io/hookguard/",
+      "https://ngrey9.github.io/rowfence/",
+      "https://ngrey9.github.io/veristack-studio/",
+    ]) {
+      assert.ok(indexHtml.includes(meta), `docs/index.html missing ${meta}`);
+    }
+
+    const readmeMd = readFileSync(join(ROOT, "README.md"), "utf8");
+    for (const tok of [
+      "VeriStack 4-Pillar Local Guardrail Suite",
+      "https://ngrey9.github.io/burnclamp/",
+      "https://ngrey9.github.io/hookguard/",
+      "https://ngrey9.github.io/rowfence/",
+      "https://ngrey9.github.io/veristack-studio/",
+    ]) {
+      assert.ok(readmeMd.includes(tok), `README.md missing ${tok}`);
+    }
+
+    const robots = readFileSync(join(DOCS, "robots.txt"), "utf8");
+    assert.match(robots, /Allow:\s*\//);
+    assert.ok(robots.includes("Sitemap: https://ngrey9.github.io/pinfence/sitemap.xml"));
+
+    const sitemap = readFileSync(join(DOCS, "sitemap.xml"), "utf8");
+    for (const loc of [
+      "https://ngrey9.github.io/pinfence/",
+      "https://ngrey9.github.io/pinfence/llms.txt",
+      "https://ngrey9.github.io/pinfence/privacy.html",
+      "https://ngrey9.github.io/pinfence/terms.html",
+      "https://ngrey9.github.io/pinfence/refund.html",
+    ]) {
+      assert.ok(sitemap.includes(`<loc>${loc}</loc>`), `sitemap.xml missing ${loc}`);
+    }
+
+    const llms = readFileSync(join(DOCS, "llms.txt"), "utf8");
+    for (const tok of [
+      "io.github.NGrey9/pinfence",
+      "ghcr.io/ngrey9/pinfence:v1.0.0",
+      "https://github.com/NGrey9/pinfence",
+      "https://ngrey9.github.io/pinfence/",
+      "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
+    ]) {
+      assert.ok(llms.includes(tok), `llms.txt missing ${tok}`);
+    }
   });
 });

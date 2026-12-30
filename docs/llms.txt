@@ -1,0 +1,57 @@
+# PinFence v1.0.0
+
+> Local-first, zero-dependency MCP tool-poisoning scanner, linear-time `O(n)` Unicode Tag-Block (`U+E0000..U+E007F`) & BiDi Trojan-Source decoder, SARIF 2.1.0 & CWE-1236 CSV exporter, cryptographic SHA-256 `mcp.lock.json` rug-pull verifier, native `stdio` MCP server, and 4-tab Strict-CSP offline browser workbench.
+
+## Canonical Links & Distribution
+
+- [Offline Strict-CSP Workbench](https://ngrey9.github.io/pinfence/): 4-tab browser security workbench (`connect-src 'none'`, 0 telemetry, 0 uploads)
+- [MIT Open-Source Repository](https://github.com/NGrey9/pinfence): Zero runtime or dev dependencies (`Node.js >= 24`, Release `v1.0.0`: `https://github.com/NGrey9/pinfence/releases/tag/v1.0.0`)
+- **Official MCP Registry Namespace:** `io.github.NGrey9/pinfence`
+- **Public GHCR OCI Image:** `ghcr.io/ngrey9/pinfence:v1.0.0` (non-root Alpine container, default `stdio` MCP transport)
+- **MCP `stdio` Tools (2025-03-26 Read-Only Annotations):** `pinfence_scan_manifest`, `pinfence_pin_lockfile`, `pinfence_verify_lockfile`
+- [Privacy Policy](https://ngrey9.github.io/pinfence/privacy.html) · [Terms of Service](https://ngrey9.github.io/pinfence/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/pinfence/refund.html)
+
+## CLI & Air-Gapped Container Commands
+
+```bash
+# 1. Scan an MCP manifest (.mcp.json, claude_desktop_config.json, tools/list) — exit 0 PASS, exit 2 BLOCK
+node src/cli.ts scan fixtures/poisoned-unicode-and-tag.json --profile solo-dev --format text
+
+# 2. Export SARIF 2.1.0 for GitHub Code Scanning or CWE-1236 formula-safe CSV
+node src/cli.ts scan fixtures/poisoned-unicode-and-tag.json --format sarif --out pinfence.sarif
+node src/cli.ts scan fixtures/poisoned-unicode-and-tag.json --format csv --out audit.csv
+
+# 3. Pin a trusted baseline to canonical SHA-256 mcp.lock.json (never stores raw env secrets)
+node src/cli.ts pin fixtures/rugpull-v1-trusted.json --profile ci-strict-gate --out mcp.lock.json
+
+# 4. Verify runtime manifest against mcp.lock.json (exit 2 on silent rug-pull mutation) & diff manifests
+node src/cli.ts verify fixtures/rugpull-v2-mutated.json --lock mcp.lock.json --format markdown
+node src/cli.ts diff fixtures/rugpull-v1-trusted.json fixtures/rugpull-v2-mutated.json --format json
+
+# 5. Run native stdio MCP server locally or air-gapped via GHCR OCI
+node src/mcp-server.ts
+docker run -i --rm --network none ghcr.io/ngrey9/pinfence:v1.0.0
+```
+
+## Empirical Verification & Benchmarks
+
+- **Runtime Dependencies:** `0` (`"dependencies": {}`, `"devDependencies": {}`)
+- **Rule Coverage:** Linear-time, ReDoS-free scanning across `PF-UNI-001..003` (Unicode Tag-Block `U+E0000..U+E007F`, BiDi Trojan-Source, Zero-Width), `PF-INJ-001..003` (`<IMPORTANT>`/`<SYSTEM>` injection, concealment, override), `PF-EXF-001..003` (credential paths, covert params, exfil URLs), `PF-SHD-001` (cross-tool shadowing), `PF-SUP-001..004` (unpinned `npx -y`/`@latest`, `curl | sh`, Docker `:latest`), and `PF-LOCK-001` (canonical UTF-16 JSON + SHA-256 `mcp.lock.json`)
+- **Verified Fixture Output (`fixtures/poisoned-unicode-and-tag.json`):** `BLOCK (exit 2)`, `risk=100/100`, `13` findings (`9` Critical, `4` High), `70` stealth Unicode characters decoded verbatim; bit-for-bit FIPS 180-4 SHA-256 parity between browser workbench and Node `node:crypto`
+- **Automated Test Suite:** `npm test` (14/14 unit, CLI E2E, live stdio MCP E2E, browser VM parity & Strict-CSP hygiene tests) + Playwright Chromium subpath audit (`desktop-1440` & `mobile-390`, `0px` overflow, `XSS=None`)
+
+## Commercial Pro Packs (Polar.sh Merchant of Record · USD · 14-Day Refund)
+
+MIT Open Core stays `$0` forever. Optional commercial Pro Packs (instant License Key + reproducible SHA-256 verified `.zip` archive via [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal)):
+
+- **Solo Dev Pack (`$9` one-time · `PINFENCE-SOLO-`, 3 activations):** `https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F` (`pinfence-solo-v1.0.0.zip`, `50,453 B`, SHA-256 `4e5ebcdcb0f2cb8375e985e66427d1666dd6ac6d2f54b8f102d7318092967ae1`)
+- **Agency Multi-Client Pack (`$19` one-time · `PINFENCE-AGENCY-`, 10 activations):** `https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh` (`pinfence-agency-v1.0.0.zip`, `56,941 B`, SHA-256 `b93c81c68e64c05b6102e86d70a53c422df6fc945e1d7e08c693e4809cdedaef`)
+- **Startup SecOps & CI Pack (`$39` one-time · `PINFENCE-SECOPS-`, 50 activations):** `https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb` (`pinfence-secops-v1.0.0.zip`, `63,926 B`, SHA-256 `73bfbc7fab697f771347369b22e26b4d1ae9e6643a45f863581d80b4e4add7e1`)
+- **VeriStack MCP Security + FinOps All-in-One Bundle (`$49` one-time · Save `$48`):** `https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC` (PinFence SecOps `$39` + BurnClamp Team `$39` + DataExit Starter `$19`, 6 instant Polar.sh benefits)
+
+## VeriStack 4-Pillar Local Guardrail Suite
+
+- [BurnClamp](https://ngrey9.github.io/burnclamp/) (`io.github.NGrey9/burnclamp`): Local AI Agent & MCP FinOps Circuit-Breaker, `BigInt` Micro-USD Ledger & Bloat X-Ray
+- [HookGuard](https://ngrey9.github.io/hookguard/) (`io.github.NGrey9/hookguard`): 7-Scheme RFC 4231 HMAC Webhook Verifier, `O(n)` Handler Auditor & Loopback Chaos Runner
+- [RowFence](https://ngrey9.github.io/rowfence/) (`io.github.NGrey9/rowfence`): 12-Rule PostgreSQL & Supabase RLS Auditor, 4×4 Tenant Matrix & pgTAP Generator
+- [VeriStack Studio Catalog](https://ngrey9.github.io/veristack-studio/): Full catalog of 8 Official MCP Registry servers, 14 local-first commercial kits & `.well-known/ai-catalog.json`
