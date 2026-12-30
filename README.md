@@ -1,5 +1,7 @@
 # PinFence v1.0.0 — Local-First MCP Tool-Poisoning Scanner, Stealth-Unicode Decoder & Cryptographic `mcp.lock.json` Verifier
 
+[![NGrey9/pinfence MCP server](https://glama.ai/mcp/servers/NGrey9/pinfence/badges/score.svg)](https://glama.ai/mcp/servers/NGrey9/pinfence)
+
 **PinFence** is the AppSec companion to **[BurnClamp](https://ngrey9.github.io/burnclamp/)** (VeriStack Studio). It replaces `$300–$2,000/mo` cloud MCP security gateways with a **100% offline, zero-dependency Node.js 24 TypeScript** CLI, native `stdio` MCP server, non-root Alpine OCI image, and Strict-CSP 4-tab browser workbench.
 
 - **Zero Runtime Dependencies:** `"dependencies": {}` and `"devDependencies": {}` — runs natively on Node.js `>= 24`.
@@ -58,6 +60,12 @@ Exposed read-only MCP tools (`readOnlyHint: true`, `destructiveHint: false`, `id
 - `pinfence_scan_manifest` — Static multi-vector tool-poisoning & stealth-Unicode scan (JSON or SARIF 2.1.0).
 - `pinfence_pin_lockfile` — Generate deterministic canonical SHA-256 `mcp.lock.json`.
 - `pinfence_verify_lockfile` — Surgical field-level rug-pull verification against `mcp.lock.json`.
+
+### Glama MCP Server Listing
+
+PinFence is listed on [Glama MCP Servers (`NGrey9/pinfence`)](https://glama.ai/mcp/servers/NGrey9/pinfence), where you can:
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Commercial Pro Packs ($9 / $19 / $39 One-Time via Polar.sh)
 
